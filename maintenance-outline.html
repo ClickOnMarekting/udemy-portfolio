@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintenance and Technical Support | Simaero (Mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@200;300;400;500;600;700&family=Barlow+Semi+Condensed:wght@200;300;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    /* ---- Simaero design tokens (pulled from live site) ---- */
+    --dark-primary:#062d42;
+    --dark-secondary:#07334b;
+    --midnight-blue:#08405e;
+    --simaero-light-navy:#0a4c70;
+    --simaero-green:#2bb198;
+    --simaero-light-green:#2ebda2;
+    --primary-light-blue:#128cce;
+    --secondary-light-blue:#56baf0;
+    --text-primary:#4c5761;
+    --text-secondary:#626f79;
+    --gray:#cfd4d9;
+    --light-gray:#b2bac2;
+    --lightest-gray:#f9fafa;
+    --medium-gray:#f2f3f4;
+    --white:#ffffff;
+    --simaero-neon:#ffff62;
+
+    --radius-card:14px;
+    --radius-btn:100px;
+    --max-w:1200px;
+
+    --font-head:'Barlow Semi Condensed', sans-serif;
+    --font-body:'Barlow', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    font-weight:400;
+    color:var(--text-primary);
+    background:var(--white);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  ul{margin:0;padding:0;list-style:none;}
+
+  h1,h2,h3,h4{
+    font-family:var(--font-head);
+    font-weight:200;
+    color:var(--dark-primary);
+    letter-spacing:-0.4px;
+    margin:0;
+  }
+  h1{font-size:62px;line-height:1.2;}
+  h2{font-size:38px;line-height:1.3;margin-bottom:20px;}
+  h3{font-size:26px;line-height:1.3;font-weight:300;}
+  h4{font-size:22px;font-weight:400;}
+  p{margin:0 0 16px;color:var(--text-primary);}
+  p:last-child{margin-bottom:0;}
+
+  .eyebrow{
+    display:inline-block;
+    font-family:var(--font-head);
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--simaero-green);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+
+  .main-container{
+    position:relative;
+    width:100%;
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:0 20px;
+  }
+
+  .section{position:relative;padding:80px 40px;}
+  .section-alt{background:var(--lightest-gray);}
+  .section-tight{padding:60px 40px;}
+
+  .center{text-align:center;}
+  .section-head{max-width:720px;margin:0 auto 48px;text-align:center;}
+  .section-head.left{margin:0 0 40px;text-align:left;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    height:45px;
+    padding:0 32px;
+    border-radius:var(--radius-btn);
+    border:1px solid rgba(255,255,255,.5);
+    background:var(--dark-primary);
+    color:#fff;
+    font-family:var(--font-head);
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    text-decoration:none;
+    cursor:pointer;
+    transition:all .35s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{background:var(--simaero-green);border-color:var(--simaero-green);}
+  .btn.btn-outline{background:transparent;border:1px solid var(--dark-primary);color:var(--dark-primary);}
+  .btn.btn-outline:hover{background:var(--dark-primary);color:#fff;}
+  .btn.btn-light{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);color:#fff;}
+  .btn.btn-light:hover{background:var(--simaero-green);}
+
+  /* ---------- Header / Nav ---------- */
+  header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--medium-gray);}
+  .nav-container{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+    gap:32px;
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:16px 20px;
+  }
+  .nav-logo img{height:34px;}
+  .nav-links{display:flex;align-items:center;justify-content:center;gap:32px;}
+  .nav-item{position:relative;}
+  .nav-item > span{
+    display:flex;align-items:center;gap:6px;
+    font-family:var(--font-head);font-size:14px;font-weight:500;color:var(--dark-primary);
+    cursor:pointer;padding:10px 0;
+  }
+  .nav-item > span:after{
+    content:"";width:7px;height:7px;border-right:1.5px solid var(--text-secondary);border-bottom:1.5px solid var(--text-secondary);
+    transform:rotate(45deg) translateY(-2px);margin-left:2px;
+  }
+  .nav-dropdown{
+    position:absolute;top:100%;left:50%;transform:translateX(-50%);
+    background:#fff;border:1px solid var(--medium-gray);border-radius:12px;
+    box-shadow:0 12px 32px rgba(6,45,66,.12);
+    padding:14px;min-width:230px;
+    opacity:0;visibility:hidden;translate:0 8px;
+    transition:all .2s ease;
+  }
+  .nav-item:hover .nav-dropdown{opacity:1;visibility:visible;translate:0 0;}
+  .nav-dropdown a{
+    display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:var(--text-primary);text-decoration:none;
+  }
+  .nav-dropdown a:hover{background:var(--lightest-gray);color:var(--simaero-light-navy);}
+  .nav-cta{display:flex;justify-content:flex-end;}
+  .nav-burger{display:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:64px 40px 0;
+    background:var(--lightest-gray);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    gap:48px;
+    align-items:center;
+    max-width:var(--max-w);
+    margin:0 auto;
+  }
+  .hero-copy p{font-size:18px;font-weight:300;line-height:1.5;color:var(--text-secondary);max-width:520px;}
+  .hero-copy h1{margin-bottom:24px;}
+  .hero-actions{margin-top:32px;display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-media{position:relative;}
+  .hero-media img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    border-top-left-radius:80px;
+    border-bottom-right-radius:24px;
+    border-top-right-radius:24px;
+    border-bottom-left-radius:24px;
+  }
+  .hero-media:before{
+    content:"";position:absolute;inset:-16px -16px auto auto;width:140px;height:140px;
+    background:var(--simaero-green);opacity:.15;border-radius:50%;z-index:-1;
+  }
+
+  /* ---------- Scope of services (LHS/RHS) ---------- */
+  .scope-grid{
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    gap:56px;
+    align-items:start;
+  }
+  .scope-lhs h2{margin-bottom:18px;}
+  .scope-lhs p{font-size:16px;}
+  .scope-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+  .scope-tag{
+    font-family:var(--font-head);font-size:13px;font-weight:500;color:var(--simaero-light-navy);
+    background:var(--white);border:1px solid var(--gray);border-radius:100px;padding:8px 16px;
+  }
+  .service-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .service-tile{
+    display:flex;align-items:flex-start;gap:12px;
+    background:var(--white);
+    border:1px solid var(--gray);
+    border-radius:var(--radius-card);
+    padding:18px 18px;
+  }
+  .service-tile .check{
+    flex:none;width:26px;height:26px;border-radius:50%;
+    background:rgba(43,177,152,.12);color:var(--simaero-green);
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;
+  }
+  .service-tile span.label{font-family:var(--font-head);font-size:16px;font-weight:400;color:var(--dark-primary);line-height:1.3;}
+
+  /* ---------- Two-card "designed for you" section ---------- */
+  .twocard-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .info-card{
+    background:var(--white);
+    border:1px solid var(--gray);
+    border-radius:var(--radius-card);
+    padding:36px;
+    display:flex;flex-direction:column;
+    height:100%;
+  }
+  .info-card.dark{background:var(--dark-primary);border-color:var(--dark-primary);color:#fff;}
+  .info-card.dark h3, .info-card.dark p{color:#fff;}
+  .info-card h3{margin-bottom:10px;}
+  .info-card > p.lede{color:var(--text-secondary);margin-bottom:20px;}
+  .info-card.dark > p.lede{color:rgba(255,255,255,.75);}
+  .check-list{display:flex;flex-direction:column;gap:12px;margin-top:4px;}
+  .check-list li{display:flex;gap:12px;align-items:flex-start;font-size:15px;}
+  .check-list .bullet{
+    flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+  }
+  .info-card:not(.dark) .bullet{background:rgba(207,212,217,.5);color:var(--text-secondary);}
+  .info-card.dark .bullet{background:rgba(43,177,152,.25);color:var(--simaero-green);}
+  .pain-line{
+    margin-top:22px;padding-top:18px;border-top:1px solid var(--gray);
+    font-family:var(--font-head);font-weight:500;font-size:16px;color:var(--dark-primary);
+  }
+
+  /* ---------- Pricing ---------- */
+  .pricing-option{
+    background:var(--white);
+    border:1px solid var(--gray);
+    border-radius:var(--radius-card);
+    padding:36px;
+    margin-bottom:24px;
+  }
+  .pricing-option h3{margin-bottom:18px;}
+  .pricing-list{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;margin-bottom:8px;}
+  .pricing-list.single{grid-template-columns:1fr;}
+  .pricing-list li{
+    display:flex;gap:10px;font-size:15px;padding-bottom:14px;border-bottom:1px dashed var(--gray);
+  }
+  .pricing-list li:last-child, .pricing-list li:nth-last-child(2){border-bottom:none;padding-bottom:0;}
+  .pricing-list strong{color:var(--dark-primary);font-family:var(--font-head);font-weight:500;}
+  .pricing-subhead{
+    font-family:var(--font-head);font-size:13px;letter-spacing:1px;text-transform:uppercase;
+    color:var(--simaero-light-navy);margin:28px 0 14px;font-weight:600;
+  }
+
+  .tier-note{font-style:italic;color:var(--text-secondary);font-size:14px;margin-bottom:28px;}
+  .tier-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:36px;}
+  .pricing-card{
+    display:flex;flex-direction:column;
+    height:100%;
+    background:var(--white);
+    border:1px solid var(--gray);
+    border-radius:var(--radius-card);
+    padding:28px 24px;
+    gap:14px;
+    text-align:left;
+    position:relative;
+  }
+  .pricing-card.featured{border-color:var(--simaero-green);box-shadow:0 12px 28px rgba(43,177,152,.16);}
+  .pricing-card.featured:before{
+    content:"MOST POPULAR";position:absolute;top:-12px;left:24px;
+    background:var(--simaero-green);color:#fff;font-family:var(--font-head);font-size:10px;font-weight:600;
+    letter-spacing:1px;padding:5px 12px;border-radius:100px;
+  }
+  .tier-name{font-family:var(--font-head);font-size:20px;font-weight:500;color:var(--dark-primary);}
+  .tier-hours{font-size:28px;font-family:var(--font-head);font-weight:300;color:var(--dark-primary);}
+  .tier-hours span{font-size:14px;color:var(--text-secondary);font-family:var(--font-body);}
+  .tier-discount{
+    display:inline-block;font-size:13px;font-weight:500;color:var(--simaero-light-navy);
+    background:var(--lightest-gray);border-radius:100px;padding:6px 12px;width:fit-content;
+  }
+  .tier-includes{font-size:13px;color:var(--text-secondary);margin-top:auto;padding-top:10px;border-top:1px solid var(--medium-gray);}
+
+  .benefits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .benefit-tile{
+    background:var(--lightest-gray);border-radius:var(--radius-card);padding:24px;
+  }
+  .benefit-tile h4{font-size:17px;margin-bottom:8px;}
+  .benefit-tile p{font-size:14px;color:var(--text-secondary);}
+
+  /* ---------- Methodology ---------- */
+  .method-intro{max-width:640px;margin-bottom:44px;}
+  .method-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .method-step{
+    background:var(--white);
+    border:1px solid var(--gray);
+    border-radius:var(--radius-card);
+    padding:24px;
+    display:flex;flex-direction:column;gap:14px;
+    position:relative;
+  }
+  .step-num{
+    width:45px;height:45px;border-radius:50%;
+    border:1px solid var(--simaero-green);
+    background:transparent;color:var(--midnight-blue);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-head);font-size:16px;font-weight:600;
+  }
+  .method-step h4{font-size:18px;}
+  .method-step p{font-size:14px;color:var(--text-secondary);}
+
+  /* ---------- CTA / Contact form ---------- */
+  .cta-section{
+    background:var(--dark-primary);
+    background-image:linear-gradient(120deg, rgba(6,45,66,.94), rgba(10,76,112,.9)), url('https://cdn.prod.website-files.com/6901fd680ced209689531c53/6901fd680ced209689532052_SD_Roissy_A330_CAE_training_04%201.png');
+    background-size:cover;background-position:center;
+    color:#fff;
+    padding:80px 40px;
+  }
+  .cta-grid{
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;
+  }
+  .cta-grid h2{color:#fff;}
+  .cta-grid > div:first-child p{color:rgba(255,255,255,.75);font-size:17px;font-weight:300;}
+  .form-card{
+    background:#fff;border-radius:var(--radius-card);padding:32px;
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .form-field{display:flex;flex-direction:column;gap:6px;}
+  .form-field.full{grid-column:1 / -1;}
+  .form-field label{font-family:var(--font-head);font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text-secondary);}
+  .form-field input, .form-field textarea, .form-field select{
+    border:1px solid var(--gray);border-radius:8px;padding:12px 14px;font-family:var(--font-body);font-size:15px;color:var(--dark-primary);
+    background:var(--lightest-gray);
+  }
+  .form-field textarea{resize:vertical;min-height:100px;}
+  .form-field input:focus, .form-field textarea:focus, .form-field select:focus{outline:2px solid var(--simaero-green);background:#fff;}
+  .form-submit{margin-top:6px;width:100%;justify-content:center;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--dark-secondary);color:rgba(255,255,255,.8);padding:64px 40px 24px;}
+  .footer-top{
+    display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:32px;
+    max-width:var(--max-w);margin:0 auto 48px;
+    padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .footer-logo img{height:30px;margin-bottom:16px;}
+  .footer-top p{font-size:14px;color:rgba(255,255,255,.55);max-width:260px;}
+  .footer-social{display:flex;gap:12px;margin-top:20px;}
+  .footer-social a{
+    width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+    display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none;color:#fff;
+  }
+  .footer-col h5{
+    font-family:var(--font-head);font-size:13px;letter-spacing:1px;text-transform:uppercase;
+    color:#fff;margin-bottom:16px;font-weight:600;
+  }
+  .footer-col ul{display:flex;flex-direction:column;gap:10px;}
+  .footer-col a{font-size:14px;color:rgba(255,255,255,.65);text-decoration:none;}
+  .footer-col a:hover{color:var(--simaero-green);}
+  .footer-bottom{
+    max-width:var(--max-w);margin:0 auto;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:13px;color:rgba(255,255,255,.5);
+  }
+  .footer-bottom a{color:rgba(255,255,255,.5);text-decoration:none;}
+  .footer-bottom a:hover{color:#fff;}
+
+  /* ---------- Responsive ---------- */
+  @media screen and (max-width:991px){
+    h1{font-size:46px;}
+    h2{font-size:30px;}
+    .nav-links, .nav-cta{display:none;}
+    .nav-burger{display:block;width:26px;height:20px;position:relative;cursor:pointer;}
+    .nav-burger span, .nav-burger:before, .nav-burger:after{content:"";display:block;height:2px;background:var(--dark-primary);border-radius:2px;}
+    .nav-burger:before{position:absolute;top:0;width:100%;}
+    .nav-burger:after{position:absolute;bottom:0;width:100%;}
+    .nav-burger span{position:absolute;top:9px;width:100%;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-media img{height:300px;}
+    .scope-grid{grid-template-columns:1fr;}
+    .service-grid{grid-template-columns:1fr 1fr;}
+    .twocard-grid{grid-template-columns:1fr;}
+    .tier-grid{grid-template-columns:1fr 1fr;}
+    .benefits-grid{grid-template-columns:1fr 1fr;}
+    .method-grid{grid-template-columns:1fr 1fr;}
+    .cta-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+  }
+  @media screen and (max-width:767px){
+    .section, .section-tight{padding:56px 20px;}
+    .hero{padding:48px 20px 0;}
+    h1{font-size:36px;}
+    h2{font-size:26px;}
+    .service-grid{grid-template-columns:1fr;}
+    .pricing-list{grid-template-columns:1fr;}
+    .tier-grid{grid-template-columns:1fr;}
+    .benefits-grid{grid-template-columns:1fr;}
+    .method-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="nav-container">
+    <div class="nav-logo">
+      <a href="#"><img src="https://cdn.prod.website-files.com/6901fd680ced209689531c53/6901fd680ced209689531cc4_Simaero%20logo_Blue%20%26%20Green_RGB%203.svg" alt="Simaero"></a>
+    </div>
+    <nav class="nav-links">
+      <div class="nav-item"><span>For Airlines</span>
+        <div class="nav-dropdown">
+          <a href="#">What We Offer</a>
+          <a href="#">CBTA Services for Airlines</a>
+          <a href="#">Airline Pilot Training Programs</a>
+          <a href="#">Simulator Dry Leasing</a>
+          <a href="#">Digital Solutions</a>
+          <a href="#">Engineering Services for Airlines</a>
+        </div>
+      </div>
+      <div class="nav-item"><span>For Pilots</span>
+        <div class="nav-dropdown">
+          <a href="#">Get Started With Simaero</a>
+          <a href="#">Instructor &amp; Examiner Courses</a>
+          <a href="#">Type Rating Training</a>
+          <a href="#">CCQ / Difference Courses</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+      <div class="nav-item"><span>Training Centers</span>
+        <div class="nav-dropdown">
+          <a href="#">Changsha</a>
+          <a href="#">Delhi</a>
+          <a href="#">Dinard</a>
+          <a href="#">Johannesburg</a>
+          <a href="#">Paris</a>
+          <a href="#">All Our Locations</a>
+        </div>
+      </div>
+      <div class="nav-item"><span>Engineering</span>
+        <div class="nav-dropdown">
+          <a href="#">Simulator Trading</a>
+          <a href="#">Simulator Relocation</a>
+          <a href="#">Simulator Upgrade Services</a>
+          <a href="#" style="color:var(--simaero-light-navy);font-weight:600;">Maintenance &amp; Technical Support</a>
+          <a href="#">Products</a>
+        </div>
+      </div>
+      <div class="nav-item"><span>About</span>
+        <div class="nav-dropdown">
+          <a href="#">Simaero at a Glance</a>
+          <a href="#">Leadership</a>
+          <a href="#">Join the Simaero Team</a>
+          <a href="#">Media Kit</a>
+          <a href="#">Latest News</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-cta"><a href="#contact" class="btn">Contact Us</a></div>
+    <div class="nav-burger"><span></span></div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Simaero Engineering</span>
+      <h1>Flagship Maintenance Solutions for Your Simulator Fleet</h1>
+      <p>Maximize your simulator fleet uptime with Simaero Engineering's fast-response maintenance and technical support.</p>
+      <p>Reduce maintenance costs, secure priority access to critical spares, upskill your teams and keep devices running with our skilled technical guidance.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn">Speak to Our Experts</a>
+        <a href="#pricing" class="btn btn-outline">View Pricing Options</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="https://cdn.prod.website-files.com/6901fd680ced209689531c53/6901fd680ced209689532052_SD_Roissy_A330_CAE_training_04%201.png" alt="Full-flight simulator cockpit">
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCOPE OF SERVICES ================= -->
+<section class="section" id="scope">
+  <div class="main-container">
+    <div class="scope-grid">
+      <div class="scope-lhs">
+        <span class="eyebrow">What We Cover</span>
+        <h2>Our Scope of Services</h2>
+        <p>Simaero Engineering provides maintenance and technical support for flight simulators, including diagnostics, repairs, spare parts management, and expert technical interventions. Activated when needed and tailored to each simulator type, location, and operational urgency, our services offer a fast and flexible alternative to traditional TDM support packages. Ideal for urgent issues, complex repairs, or post-warranty support.</p>
+        <p>Our scope includes all simulator types &mdash; Full Flight Simulators (FFS), Flight Training Devices (FTD), aircraft and helicopters, civil and military devices &mdash; and of all generations.</p>
+        <div class="scope-tags">
+          <span class="scope-tag">FFS</span>
+          <span class="scope-tag">FTD</span>
+          <span class="scope-tag">Civil &amp; Military</span>
+          <span class="scope-tag">All Generations</span>
+        </div>
+      </div>
+      <div class="scope-rhs">
+        <div class="service-grid">
+          <div class="service-tile"><span class="check">&#10003;</span><span class="label">Issue Resolution</span></div>
+          <div class="service-tile"><span class="check">&#10003;</span><span class="label">Software Maintenance &amp; Updates</span></div>
+          <div class="service-tile"><span class="check">&#10003;</span><span class="label">Software / Hardware Debugging</span></div>
+          <div class="service-tile"><span class="check">&#10003;</span><span class="label">QTG Tuning &amp; Re-qualification</span></div>
+          <div class="service-tile"><span class="check">&#10003;</span><span class="label">Control Loading Tuning</span></div>
+          <div class="service-tile"><span class="check">&#10003;</span><span class="label">Spare Parts Diagnostics</span></div>
+          <div class="service-tile"><span class="check">&#10003;</span><span class="label">Visual System: Tuning / Calibration / Blending</span></div>
+          <div class="service-tile"><span class="check">&#10003;</span><span class="label">Motion System: Tuning / HPU Maintenance / Actuator Replacement</span></div>
+          <div class="service-tile"><span class="check">&#10003;</span><span class="label">Mylar Replacement</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUPPORT DESIGNED FOR YOU ================= -->
+<section class="section section-alt">
+  <div class="main-container">
+    <div class="section-head">
+      <span class="eyebrow">Why Simaero</span>
+      <h2>A Support Designed for You, When You Need It</h2>
+    </div>
+    <div class="twocard-grid">
+      <div class="info-card">
+        <h3>What You Need</h3>
+        <p class="lede">Your simulators train the pilots who fly the world, so downtime isn't an option.</p>
+        <ul class="check-list">
+          <li><span class="bullet">&times;</span>Every hour offline = lost revenue + damaged reputation</li>
+          <li><span class="bullet">&times;</span>TDM maintenance = slow response + premium pricing</li>
+          <li><span class="bullet">&times;</span>Limited internal expertise = extended troubleshooting</li>
+          <li><span class="bullet">&times;</span>Parts availability delays = prolonged outages</li>
+        </ul>
+        <div class="pain-line">You need a faster and smarter solution.</div>
+      </div>
+      <div class="info-card dark">
+        <h3>What We Offer</h3>
+        <p class="lede">A direct line to expert support &mdash; built around your operation.</p>
+        <ul class="check-list">
+          <li><span class="bullet">&#10003;</span>Fast-response expert interventions (on-site or remote)</li>
+          <li><span class="bullet">&#10003;</span>Priority access to critical spare parts from our 3,000+ catalog</li>
+          <li><span class="bullet">&#10003;</span>Expert diagnostics across all simulator types and TDMs</li>
+          <li><span class="bullet">&#10003;</span>Operational continuity</li>
+          <li><span class="bullet">&#10003;</span>Transparent pricing with no hidden fees</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="section" id="pricing">
+  <div class="main-container">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>A Simple and Transparent Pricing Model</h2>
+    </div>
+
+    <div class="pricing-option">
+      <h3>Option 1: On Demand</h3>
+      <p style="margin-bottom:20px;">Our pricing structure includes:</p>
+      <ul class="pricing-list">
+        <li><strong>Fixed hourly rate</strong>&nbsp;&mdash; consistent pricing for maintenance and technical support services</li>
+        <li><strong>Variable travel costs</strong>&nbsp;&mdash; included in quote upfront; final cost communicated before work begins</li>
+        <li><strong>Billable hours</strong>&nbsp;&mdash; only active on-site hours charged</li>
+      </ul>
+      <div class="pricing-subhead">We Also Offer a Flexible Option</div>
+      <ul class="pricing-list">
+        <li><strong>Per-activation pricing</strong>&nbsp;&mdash; pay only when you need us</li>
+        <li><strong>Remote vs. on-site rates</strong>&nbsp;&mdash; cost-effective choices</li>
+        <li><strong>Emergency dispatch premium</strong>&nbsp;&mdash; priority response when every minute counts</li>
+      </ul>
+    </div>
+
+    <div class="pricing-option" style="padding-bottom:8px;">
+      <h3>Option 2: Subscription</h3>
+      <p class="tier-note">Bronze, Silver, Gold &amp; Platinum annual packages with discounts on services and spare parts.</p>
+
+      <div class="tier-grid">
+        <div class="pricing-card">
+          <span class="tier-name">Bronze</span>
+          <span class="tier-hours">100h <span>/ year maintenance</span></span>
+          <span class="tier-discount">5% parts discount</span>
+        </div>
+        <div class="pricing-card">
+          <span class="tier-name">Silver</span>
+          <span class="tier-hours">200h <span>/ year maintenance</span></span>
+          <span class="tier-discount">10% parts discount</span>
+        </div>
+        <div class="pricing-card featured">
+          <span class="tier-name">Gold</span>
+          <span class="tier-hours">300h <span>/ year maintenance</span></span>
+          <span class="tier-discount">15% parts discount</span>
+        </div>
+        <div class="pricing-card">
+          <span class="tier-name">Platinum</span>
+          <span class="tier-hours">500h <span>/ year maintenance</span></span>
+          <span class="tier-discount">20% parts discount</span>
+        </div>
+      </div>
+      <p class="tier-note" style="margin-top:-16px;">3-year contract &bull; Spare parts diagnostics included &bull; Priority response</p>
+
+      <div class="pricing-subhead">Benefits of Choosing Subscription</div>
+      <div class="benefits-grid">
+        <div class="benefit-tile">
+          <h4>Predictable Budget</h4>
+          <p>Fixed annual cost, discounted hourly rates and spare parts.</p>
+        </div>
+        <div class="benefit-tile">
+          <h4>Priority Access</h4>
+          <p>Guaranteed fast-response interventions and critical spare parts from our 3,000+ catalog.</p>
+        </div>
+        <div class="benefit-tile">
+          <h4>Maximum Uptime</h4>
+          <p>Dedicated expert support keeps your simulators operational when it matters most.</p>
+        </div>
+        <div class="benefit-tile">
+          <h4>Team Empowerment</h4>
+          <p>Included technical trainings and knowledge transfer reduce long-term dependency.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHODOLOGY ================= -->
+<section class="section section-alt">
+  <div class="main-container">
+    <div class="section-head left method-intro">
+      <span class="eyebrow">How It Works</span>
+      <h2>Our Methodology</h2>
+      <p style="font-size:17px;color:var(--text-secondary);">We have a streamlined and clear process for on-demand procedures.</p>
+    </div>
+    <div class="method-grid">
+      <div class="method-step">
+        <span class="step-num">1</span>
+        <h4>You Reach Out</h4>
+        <p>Contact us with your issue details. No gatekeepers, no bureaucracy &mdash; straight to the experts who'll solve it.</p>
+      </div>
+      <div class="method-step">
+        <span class="step-num">2</span>
+        <h4>We Diagnose Rapidly</h4>
+        <p>Remote or on-site assessment by qualified engineers. We pinpoint the problem fast because downtime costs you money.</p>
+      </div>
+      <div class="method-step">
+        <span class="step-num">3</span>
+        <h4>You Get Transparent Pricing</h4>
+        <p>Clear quote based on actual scope &mdash; no surprises, no hidden fees, no inflated TDM markups. You know exactly what you're paying for before we start.</p>
+      </div>
+      <div class="method-step">
+        <span class="step-num">4</span>
+        <h4>We Conduct Technical Intervention</h4>
+        <p>We initiate corrective action with a focus on minimizing operational impact. Our experts deploy swiftly with the relevant expertise and appropriate equipment.</p>
+      </div>
+      <div class="method-step">
+        <span class="step-num">5</span>
+        <h4>You Get Full Documentation</h4>
+        <p>You receive a comprehensive resolution report and post-mortem analysis, so you understand what happened, why it happened, and how to prevent it next time.</p>
+      </div>
+      <div class="method-step">
+        <span class="step-num">6</span>
+        <h4>We Transfer Knowledge</h4>
+        <p>Optional training and recommendations to strengthen your team's capabilities and reduce future dependency on external support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA / CONTACT FORM ================= -->
+<section class="cta-section" id="contact">
+  <div class="main-container">
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow" style="color:var(--simaero-light-green);">Get In Touch</span>
+        <h2>Wish to Speak to Our Experts?</h2>
+        <p>Fill in the form and get in touch with the Simaero Engineering team, who will assist you further.</p>
+      </div>
+      <div class="form-card">
+        <form onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="First name">
+            </div>
+            <div class="form-field">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Last name">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="you@company.com">
+            </div>
+            <div class="form-field">
+              <label for="company">Company</label>
+              <input type="text" id="company" placeholder="Company / Operator">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field full">
+              <label for="simtype">Simulator Type</label>
+              <select id="simtype">
+                <option>Full Flight Simulator (FFS)</option>
+                <option>Flight Training Device (FTD)</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field full">
+              <label for="message">Tell Us About Your Issue</label>
+              <textarea id="message" placeholder="Describe the issue, simulator model, and urgency..."></textarea>
+            </div>
+          </div>
+          <button class="btn form-submit" type="submit">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo-col">
+      <div class="footer-logo"><img src="https://cdn.prod.website-files.com/6901fd680ced209689531c53/6901fd680ced209689531d18_Simaero%20logo_White%20%26%20Green_RGB%202.avif" alt="Simaero"></div>
+      <p>Simaero leverages its experience in full-flight simulator operations to offer high-quality aviation training and engineering solutions globally.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="Facebook">fb</a>
+        <a href="#" aria-label="YouTube">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Pilot Training</h5>
+      <ul>
+        <li><a href="#">Type Rating Training</a></li>
+        <li><a href="#">Simaero ATO</a></li>
+        <li><a href="#">E-learning Courses</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Locations</h5>
+      <ul>
+        <li><a href="#">China</a></li>
+        <li><a href="#">India</a></li>
+        <li><a href="#">France</a></li>
+        <li><a href="#">South Africa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Engineering</h5>
+      <ul>
+        <li><a href="#">Simulator Relocation</a></li>
+        <li><a href="#">Simulator Upgrades</a></li>
+        <li><a href="#" style="color:var(--simaero-light-green);">Maintenance &amp; Technical Support</a></li>
+        <li><a href="#">Housing &amp; Maintenance</a></li>
+        <li><a href="#">Simulator Trading</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="#">Discover Simaero</a></li>
+        <li><a href="#">Media Kit</a></li>
+        <li><a href="#">News</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy;Simaero Holding. 26 avenue de la demi-lune, 95700 Roissy-en-France, France</span>
+    <span><a href="#">Cookie Policy</a> &bull; <a href="#">Privacy Policy</a> &bull; <a href="#">For Website Users</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
